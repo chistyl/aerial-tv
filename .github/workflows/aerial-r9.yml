@@ -37,7 +37,7 @@ jobs:
           missing = sorted((set(a) - set(b)) - ignored)
           extra = sorted(set(b) - set(a))
           def placeholders(el):
-              return sorted(re.findall(r'%(?:[0-9]+\\$)?[sdif]', ''.join(el.itertext())))
+              return sorted(re.findall(r'%(?:[0-9]+\$)?[sdif]', ''.join(el.itertext())))
           mismatch = [(k, placeholders(a[k]), placeholders(b[k])) for k in a.keys() & b.keys() if placeholders(a[k]) != placeholders(b[k])]
           if missing or extra or mismatch:
               print('Missing:', missing)
