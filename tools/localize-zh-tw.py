@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
+# R9: include Android resources, Java/Kotlin UI strings, phone web UI, and city labels.
 FILES = [
     ROOT / "app/src/main/res/values-zh-rTW/strings.xml",
     ROOT / "app/src/main/assets/web/index.html",
