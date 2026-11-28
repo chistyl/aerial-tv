@@ -1,7 +1,7 @@
 name: Repair zh-TW wording
 on:
   push:
-    branches: [fix/zh-tw-complete-weather-r2, fix/zh-tw-wallpaper-strings-r3]
+    branches: [fix/taiwan-traditional-chinese-r9]
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,10 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: fix/zh-tw-complete-weather-r2
           fetch-depth: 0
       - name: Install ICU transliterator
-        run: sudo apt-get update && sudo apt-get install -y icu-devtools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y icu-devtools
       - name: Convert Chinese UI text to Taiwan Traditional Chinese
         run: python3 tools/localize-zh-tw.py
       - name: Commit converted text
@@ -26,5 +27,5 @@ jobs:
             echo "No conversion changes."
           else
             git commit -m "fix(i18n): convert UI text to Taiwan Traditional Chinese"
-            git push origin HEAD:fix/zh-tw-complete-weather-r2
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
