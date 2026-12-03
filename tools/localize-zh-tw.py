@@ -4,12 +4,15 @@ from pathlib import Path
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
+# R9: include Android resources, Java/Kotlin UI strings, phone web UI, and city labels.
 FILES = [
     ROOT / "app/src/main/res/values-zh-rTW/strings.xml",
     ROOT / "app/src/main/assets/web/index.html",
+    ROOT / "app/src/main/assets/cities-cn.tsv",
 ]
-FILES += list((ROOT / "app/src/main/java").rglob("*.kt"))
-FILES += list((ROOT / "lite/src/main/java").rglob("*.kt"))
+for source_root in (ROOT / "app/src/main/java", ROOT / "lite/src/main/java"):
+    FILES += list(source_root.rglob("*.kt"))
+    FILES += list(source_root.rglob("*.java"))
 
 # Convert Simplified Chinese characters to Traditional using ICU, then prefer Taiwan terms.
 TERMS = [
